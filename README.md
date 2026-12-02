@@ -1,2 +1,2 @@
-# yrate-cbse-ai-project
+# pyrate-cbse-ai-project
 idk
