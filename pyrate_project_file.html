@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pyrate — CBSE AI (843) Student Project File (21 Pages)</title>
+  <style>
+    :root {
+      --bg: #FEF9EF;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --muted: #4B5563;
+      --yellow: #FFE600;
+      --lime: #A3FF00;
+      --cyan: #00E5FF;
+      --pink: #FF4D8D;
+      --lavender: #C4B5FD;
+      --orange: #FF8A00;
+      --border: 2.5px solid #111111;
+      --shadow: 4px 4px 0 #111111;
+      --shadow-sm: 2.5px 2.5px 0 #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #E5E7EB;
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.45;
+    }
+
+    /* Screen toolbar (hidden in print) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #111111;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--yellow);
+    }
+    .toolbar .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .toolbar .badge {
+      background: var(--lime);
+      color: #111;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .toolbar button {
+      background: var(--yellow);
+      color: #111;
+      border: 2px solid #111;
+      box-shadow: 3px 3px 0 #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .toolbar button:hover {
+      background: var(--lime);
+    }
+
+    /* A4 Page Container */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 14px auto;
+      padding: 13mm 15mm 15mm 15mm;
+      background-color: var(--bg);
+      background-image: radial-gradient(#111111 0.85px, transparent 0.85px);
+      background-size: 14px 14px;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media print {
+      body { background: none; }
+      .toolbar { display: none !important; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Running Header & Footer */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid #111;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      font-size: 8.5pt;
+      font-weight: 700;
+    }
+    .page-header .logo-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 2px solid #111;
+      box-shadow: 2px 2px 0 #111;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      background: var(--lime);
+      border: 1.5px solid #111;
+      border-radius: 4px;
+      font-family: "Consolas", monospace;
+      font-weight: 900;
+      font-size: 10px;
+    }
+    .page-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 2px solid #111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      font-weight: 700;
+    }
+    .page-num {
+      background: var(--yellow);
+      border: 2px solid #111;
+      box-shadow: 2px 2px 0 #111;
+      padding: 1px 9px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    /* Neo-Brutalist Components */
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+    .card-yellow { background: var(--yellow); }
+    .card-lime { background: var(--lime); }
+    .card-cyan { background: var(--cyan); }
+    .card-pink { background: #FFD6E5; }
+    .card-lav { background: #EDE9FE; }
+
+    .section-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .section-banner h1 {
+      margin: 0;
+      font-size: 15.5pt;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .tag {
+      display: inline-block;
+      background: #111;
+      color: #FFF;
+      font-size: 8pt;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .tag-lime { background: var(--lime); color: #111; border: 1.5px solid #111; }
+    .tag-cyan { background: var(--cyan); color: #111; border: 1.5px solid #111; }
+    .tag-pink { background: var(--pink); color: #FFF; border: 1.5px solid #111; }
+    .tag-yellow { background: var(--yellow); color: #111; border: 1.5px solid #111; }
+
+    h2 {
+      font-size: 11.5pt;
+      font-weight: 900;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    h3 {
+      font-size: 10.2pt;
+      font-weight: 800;
+      margin: 0 0 4px 0;
+    }
+    p {
+      margin: 0 0 7px 0;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 4px 0 6px 0;
+      padding-left: 18px;
+    }
+    li { margin-bottom: 3px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 9px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 9pt;
+      margin-bottom: 10px;
+    }
+    th, td {
+      border: 1.8px solid #111;
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--yellow);
+      font-weight: 900;
+      font-size: 9pt;
+    }
+    tr:nth-child(even) td {
+      background: #FFFDF7;
+    }
+
+    code, pre {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 8.4pt;
+    }
+    pre {
+      background: #111111;
+      color: #F9FAFB;
+      border: 2px solid #111;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 5px 0 8px 0;
+      white-space: pre-wrap;
+      line-height: 1.35;
+    }
+    .inline-code {
+      background: #F3F4F6;
+      border: 1px solid #111;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .img-frame {
+      background: #FFF;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 10px;
+      padding: 6px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .img-frame img {
+      max-width: 100%;
+      border-radius: 6px;
+      border: 1.5px solid #111;
+      display: block;
+      margin: 0 auto;
+    }
+    .img-caption {
+      font-size: 8.2pt;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #111;
+    }
+
+    .blank-line {
+      display: inline-block;
+      min-width: 140px;
+      border-bottom: 2px dotted #111;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .sig-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 26px;
+      text-align: center;
+    }
+    .sig-box {
+      border-top: 2px solid #111;
+      padding-top: 6px;
+      font-weight: 800;
+      font-size: 9.2pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="brand">
+      <span class="logo-icon">&gt;_</span>
+      <span>Pyrate — CBSE AI (843) Project File</span>
+      <span class="badge">21 Pages • A4 Print-Ready</span>
+    </div>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+  <section class="page">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div class="logo-mini" style="background:#FFF; border:2.5px solid #111; box-shadow:3px 3px 0 #111; padding:5px 12px; border-radius:8px; font-weight:900; font-size:12pt; display:flex; align-items:center; gap:8px;">
+        <span class="logo-icon" style="width:24px; height:24px; font-size:13px;">&gt;_</span>
+        <span>PYRATE</span>
+        <span class="tag tag-cyan">CPython 3.12</span>
+      </div>
+      <span class="tag" style="font-size:9pt; padding:5px 10px;">CBSE • SUBJECT CODE: 843</span>
+    </div>
+
+    <div class="card card-yellow" style="text-align:center; padding:14px 16px; margin-bottom:10px;">
+      <div style="font-size:9.5pt; font-weight:900; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:4px;">
+        CENTRAL BOARD OF SECONDARY EDUCATION (CBSE) • ARTIFICIAL INTELLIGENCE
+      </div>
+      <h1 style="margin:0; font-size:21pt; font-weight:900; line-height:1.15;">
+        PYRATE: CLOUD-SYNCED BROWSER PYTHON 3.12 COMPILER
+      </h1>
+      <p style="margin:6px 0 0 0; text-align:center; font-weight:700; font-size:10.5pt;">
+        Solving School Computer Lab File-Transfer Barriers for Seamless Home-to-School Coding
+      </p>
+    </div>
+
+    <div class="img-frame" style="padding:8px; background:#111;">
+      <img src="project_assets/hero-workspace.webp" alt="Pyrate Workspace" style="max-height:88mm; object-fit:cover; width:100%;" />
+      <div class="img-caption" style="color:#FFE600; margin-top:5px;">
+        Live Deployment: https://pyrateforyou.netlify.app • Zero-Install Browser Python IDE
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:4px;">
+      <div class="card">
+        <h2>Student Details</h2>
+        <p><strong>Name:</strong> <strong>Jaskirat Singh</strong></p>
+        <p><strong>Class &amp; Section:</strong> <strong>XII - A</strong></p>
+        <p><strong>School Roll No.:</strong> <strong>23</strong></p>
+        <p><strong>Academic Session:</strong> <strong>2026 – 2027</strong></p>
+      </div>
+      <div class="card card-lime">
+        <h2>Institution &amp; Guide</h2>
+        <p><strong>School:</strong> <strong>PM SHRI Kendriya Vidyalaya, K-Area, Zirakpur</strong></p>
+        <p><strong>Subject:</strong> Artificial Intelligence (843)</p>
+        <p><strong>Project Guide:</strong> <strong>Ms. Manju</strong></p>
+        <p><strong>Team:</strong> Jaskirat, Sunfreet, Riddhima, Vipin</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:auto; display:flex; justify-content:space-between; align-items:center; padding:8px 14px; background:#FFF;">
+      <div><strong>Alignment:</strong> CBSE AI Projects Cookbook • SDG 4 &amp; SDG 9</div>
+      <span class="tag tag-pink">STUDENT PROJECT FILE</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: CERTIFICATE ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>CERTIFICATE OF COMPLETION</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>CERTIFICATE</h1>
+      <span class="tag tag-lime">OFFICIAL RECORD</span>
+    </div>
+
+    <div class="card" style="padding:22px 24px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+      <div style="text-align:center;">
+        <div style="display:inline-block; background:var(--yellow); border:2.5px solid #111; box-shadow:3px 3px 0 #111; padding:6px 18px; border-radius:999px; font-weight:900; font-size:10.5pt; margin-bottom:14px;">
+          TO WHOMSOEVER IT MAY CONCERN
+        </div>
+        <h2 style="justify-content:center; font-size:15pt; margin-bottom:16px;">
+          CENTRAL BOARD OF SECONDARY EDUCATION • AI PROJECT (843)
+        </h2>
+      </div>
+
+      <div style="font-size:11pt; line-height:1.8; text-align:justify;">
+        <p>
+          This is to certify that <strong>Jaskirat Singh</strong>, a bonafide student of
+          <strong>Class XII - A</strong>, bearing School Roll Number <strong>23</strong>, of
+          <strong>PM SHRI Kendriya Vidyalaya, K-Area, Zirakpur</strong>, has successfully completed the
+          Artificial Intelligence (Subject Code: 843) Capstone Project titled:
+        </p>
+
+        <div class="card card-cyan" style="text-align:center; margin:14px 0; padding:12px;">
+          <strong style="font-size:12pt;">“Pyrate: Cloud-Synced Browser Python 3.12 Compiler for School-to-Home Continuity”</strong>
+        </div>
+
+        <p>
+          under the supervision and guidance of <strong>Ms. Manju</strong> during the
+          academic session <strong>2026–2027</strong>. The project strictly follows the Design Thinking framework, Sustainable Development
+          Goals (SDG) alignment, and documentation standards prescribed in the <em>CBSE Artificial Intelligence Projects Cookbook</em>.
+        </p>
+        <p>
+          I hereby certify that this project work is original, genuine, and ready for CBSE Practical Examination evaluation.
+        </p>
+      </div>
+
+      <div>
+        <div class="sig-row">
+          <div class="sig-box">Internal Examiner<br/><span style="font-weight:500; font-size:8.5pt;">(Ms. Manju)</span></div>
+          <div class="sig-box">External Examiner<br/><span style="font-weight:500; font-size:8.5pt;">(CBSE Board)</span></div>
+          <div class="sig-box">Principal<br/><span style="font-weight:500; font-size:8.5pt;">(School Seal &amp; Sign)</span></div>
+        </div>
+        <div style="margin-top:16px; display:flex; justify-content:space-between; font-weight:700; font-size:9.5pt;">
+          <span>Date: ____ / ____ / 20____</span>
+          <span>Place: Zirakpur</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 2</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: ACKNOWLEDGEMENT ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>ACKNOWLEDGEMENT</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>ACKNOWLEDGEMENT</h1>
+      <span class="tag tag-cyan">GRATITUDE</span>
+    </div>
+
+    <div class="card" style="padding:20px 22px; flex:1; display:flex; flex-direction:column; justify-content:space-between; font-size:10.8pt; line-height:1.75;">
+      <div>
+        <p>
+          I would like to express my sincere gratitude to everyone who supported, guided, and encouraged me throughout the successful
+          completion of this Artificial Intelligence (Subject Code: 843) project on <strong>Pyrate — Cloud-Synced Browser Python 3.12 Compiler</strong>.
+        </p>
+        <p>
+          First and foremost, I extend my heartfelt thanks to our respected Principal and the administration of
+          <strong>PM SHRI Kendriya Vidyalaya, K-Area, Zirakpur</strong> for providing a supportive learning environment,
+          modern computer laboratory facilities, and continuous encouragement toward practical innovation.
+        </p>
+        <p>
+          I am deeply indebted to my Artificial Intelligence &amp; Computer Science teacher,
+          <strong>Ms. Manju</strong>, whose valuable guidance, constructive feedback,
+          and deep knowledge of Python and AI helped transform a real classroom difficulty—losing or failing to transfer lab programs to our
+          home PCs—into a working cloud-synced software solution.
+        </p>
+        <p>
+          I also thank the <strong>Central Board of Secondary Education (CBSE)</strong> for designing the <em>AI Projects Cookbook</em>,
+          which taught us to approach software building through empathy, SDG alignment, structured ideation, and ethical responsibility.
+        </p>
+        <p>
+          Finally, I am grateful to my parents, my project teammates (<strong>Sunfreet Singh, Riddhima Singh, and Vipin Kumar</strong>),
+          and classmates who tested Pyrate across school desktops, home laptops, and mobile phones, helping verify real-world usability
+          and cross-device synchronization.
+        </p>
+      </div>
+
+      <div class="card card-yellow" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px;">
+        <div>
+          <strong>Student Name:</strong> Jaskirat Singh<br/>
+          <strong>Class &amp; Roll No.:</strong> XII - A • Roll No. 23
+        </div>
+        <div style="text-align:right;">
+          <strong>School:</strong> PM SHRI KV, K-Area, Zirakpur<br/>
+          <strong>Session:</strong> 2026 – 2027
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 3</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: INDEX ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>INDEX / TABLE OF CONTENTS</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>INDEX</h1>
+      <span class="tag tag-pink">21 PAGES</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:45px;">S.No</th>
+          <th>Section / Topic Title</th>
+          <th style="width:145px;">Cookbook Stage</th>
+          <th style="width:65px; text-align:center;">Page</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td><strong>Cover Page</strong> — Project Title, Branding &amp; Student Details</td><td>Front Matter</td><td style="text-align:center;"><strong>01</strong></td></tr>
+        <tr><td>02</td><td><strong>Certificate</strong> — Official CBSE Project Completion Record</td><td>Certification</td><td style="text-align:center;"><strong>02</strong></td></tr>
+        <tr><td>03</td><td><strong>Acknowledgement</strong> — Gratitude to Faculty, School &amp; Peers</td><td>Front Matter</td><td style="text-align:center;"><strong>03</strong></td></tr>
+        <tr><td>04</td><td><strong>Index</strong> — Structured Table of Contents</td><td>Navigation</td><td style="text-align:center;"><strong>04</strong></td></tr>
+        <tr><td>05</td><td><strong>Introduction &amp; Problem Statement</strong> — School Lab vs. Home PC Gap</td><td>Problem Discovery</td><td style="text-align:center;"><strong>05</strong></td></tr>
+        <tr><td>06</td><td><strong>Project Preparation &amp; Team Formation</strong> — Roles &amp; 6-Week Gantt Chart</td><td>Step 1: Prepare</td><td style="text-align:center;"><strong>06</strong></td></tr>
+        <tr><td>07</td><td><strong>SDG Alignment</strong> — SDG 4, SDG 9 &amp; SDG 10 Impact Analysis</td><td>Step 2: Define Problem</td><td style="text-align:center;"><strong>07</strong></td></tr>
+        <tr><td>08</td><td><strong>User Research &amp; Survey Analytics</strong> — Bar &amp; Donut Charts (45 Students)</td><td>Step 3: Understand</td><td style="text-align:center;"><strong>08</strong></td></tr>
+        <tr><td>09</td><td><strong>Empathy Map &amp; User Personas</strong> — 4-Quadrant Empathy Matrix</td><td>Step 3: Understand</td><td style="text-align:center;"><strong>09</strong></td></tr>
+        <tr><td>10</td><td><strong>Brainstorming &amp; 4W Problem Canvas</strong> — Solution Scoring Graph</td><td>Step 4: Brainstorm</td><td style="text-align:center;"><strong>10</strong></td></tr>
+        <tr><td>11</td><td><strong>System Architecture &amp; Cloud Sync Workflow</strong> — End-to-End Diagram</td><td>Step 5: Design</td><td style="text-align:center;"><strong>11</strong></td></tr>
+        <tr><td>12</td><td><strong>UI/UX Evolution &amp; Neo-Brutalist Visual System</strong> — Web Screenshots</td><td>Step 6: Prototype</td><td style="text-align:center;"><strong>12</strong></td></tr>
+        <tr><td>13</td><td><strong>Live Web App Walkthrough</strong> — Desktop Console &amp; Mobile App Views</td><td>Step 6: Prototype</td><td style="text-align:center;"><strong>13</strong></td></tr>
+        <tr><td>14</td><td><strong>Data Schema, AI Features &amp; Ethical Considerations</strong></td><td>Step 7: Data &amp; Ethics</td><td style="text-align:center;"><strong>14</strong></td></tr>
+        <tr><td>15</td><td><strong>Core Implementation &amp; Tested CBSE Python Programs</strong></td><td>Technical Build</td><td style="text-align:center;"><strong>15</strong></td></tr>
+        <tr><td>16</td><td><strong>CBSE AI Cookbook — 9-Row Project Summary Table</strong></td><td>Official Summary</td><td style="text-align:center;"><strong>16</strong></td></tr>
+        <tr><td>17</td><td><strong>Testing, QA Matrix &amp; Performance Graphs</strong> — Latency &amp; Sync Metrics</td><td>Step 8: Test</td><td style="text-align:center;"><strong>17</strong></td></tr>
+        <tr><td>18</td><td><strong>User Feedback &amp; Impact Assessment</strong> — Satisfaction &amp; Time Saved</td><td>Evaluation</td><td style="text-align:center;"><strong>18</strong></td></tr>
+        <tr><td>19</td><td><strong>Challenges Faced, Key Learnings &amp; Future Scope</strong></td><td>Step 10: Reflect (Team)</td><td style="text-align:center;"><strong>19</strong></td></tr>
+        <tr><td>20</td><td><strong>Individual Reflections &amp; Video Pitch Outline</strong> — All 4 Members</td><td>Steps 11 &amp; 12</td><td style="text-align:center;"><strong>20</strong></td></tr>
+        <tr><td>21</td><td><strong>Conclusion &amp; Bibliography</strong> — Final Summary &amp; References</td><td>Closing</td><td style="text-align:center;"><strong>21</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 4</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: INTRODUCTION ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 1 • INTRODUCTION</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>1. INTRODUCTION &amp; PROBLEM STATEMENT</h1>
+      <span class="tag tag-yellow">CORE PROBLEM</span>
+    </div>
+
+    <div class="card">
+      <h2>1.1 Real-World Classroom Problem</h2>
+      <p>
+        In Indian senior secondary school computer laboratories, students write Python programs during 40–60 minute practical periods.
+        However, school lab PCs enforce strict security policies: <strong>USB pen drives are blocked</strong> to prevent malware, shared local
+        user accounts wipe or overwrite files after class, and personal email/messaging apps are often restricted on school networks.
+      </p>
+      <p>
+        As a result, when a student returns home to practice or complete an assignment on their home PC, laptop, or smartphone,
+        <strong>there is no reliable way to access the Python programs created in the school lab</strong>. Students are forced to re-type
+        code from memory or take blurry photos of the monitor—wasting time and causing syntax errors.
+      </p>
+    </div>
+
+    <div class="card card-lime">
+      <h2>1.2 Proposed Solution: Pyrate</h2>
+      <p>
+        <strong>Pyrate</strong> (<span class="inline-code">https://pyrateforyou.netlify.app</span>) is a zero-install, browser-based
+        <strong>CPython 3.12 online compiler</strong> built with WebAssembly (Pyodide) and cloud synchronization. Every <span class="inline-code">.py</span>
+        program a student writes in the school lab is saved directly to their cloud account and becomes instantly available on their
+        home PC, laptop, or phone—no matter which device they log in from.
+      </p>
+    </div>
+
+    <h2>1.3 Traditional Lab Workflow vs. Pyrate Cloud Workflow</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:140px;">Parameter</th>
+          <th>Traditional School Lab Setup</th>
+          <th>Pyrate Online Compiler</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>File Persistence</strong></td><td>Stored locally on shared lab PC; often lost or overwritten.</td><td>Saved in cloud database linked to student account.</td></tr>
+        <tr><td><strong>School-to-Home Sync</strong></td><td>Blocked USBs; no easy transfer to home PC.</td><td>Instant sync across school PC, home PC, and mobile.</td></tr>
+        <tr><td><strong>Python Installation</strong></td><td>Requires local Python IDLE / VS Code setup on every PC.</td><td>Runs CPython 3.12 directly inside any modern browser.</td></tr>
+        <tr><td><strong>Execution Modes</strong></td><td>Separate terminal &amp; editor windows.</td><td>Dual-mode: <strong>Script Mode</strong> + <strong>Interactive REPL</strong>.</td></tr>
+        <tr><td><strong>Teacher Integration</strong></td><td>Manual pen-drive or printout submission.</td><td>Built-in <strong>Tasks, Submit, Inbox &amp; Leaderboard</strong>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-3">
+      <div class="card card-cyan" style="text-align:center; padding:8px;">
+        <div style="font-size:16pt; font-weight:900;">0 sec</div>
+        <div style="font-size:8.5pt; font-weight:700;">Local Install Needed</div>
+      </div>
+      <div class="card card-yellow" style="text-align:center; padding:8px;">
+        <div style="font-size:16pt; font-weight:900;">CPython 3.12</div>
+        <div style="font-size:8.5pt; font-weight:700;">In-Browser Runtime</div>
+      </div>
+      <div class="card card-pink" style="text-align:center; padding:8px;">
+        <div style="font-size:16pt; font-weight:900;">100%</div>
+        <div style="font-size:8.5pt; font-weight:700;">Cross-Device Cloud Sync</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 5</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: PREPARE & TEAM + GANTT ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 2 • PREPARE &amp; TEAM</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>2. PROJECT PREPARATION &amp; TEAM ROLES</h1>
+      <span class="tag tag-lime">COOKBOOK STEP 1</span>
+    </div>
+
+    <div class="card">
+      <h2>2.1 Forming the Team (CBSE AI Cookbook Guidelines)</h2>
+      <p>
+        Following Step 1 of the <em>CBSE AI Projects Cookbook</em> (“Prepare &amp; Form a Team”), responsibilities were divided across
+        five core roles—ensuring problem discovery, full-stack engineering, Neo-Brutalist UI design, testing, and documentation progressed in parallel.
+      </p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Team Member</th>
+          <th>Assigned Role</th>
+          <th>Key Responsibilities</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Jaskirat Singh</strong></td><td>Project Lead &amp; Architect</td><td>Scope definition, Pyodide CPython 3.12 integration, Netlify deployment &amp; documentation.</td></tr>
+        <tr><td><strong>Sunfreet Singh</strong></td><td>Backend &amp; Cloud Sync Dev</td><td>Cloud database schema, API endpoints, authentication &amp; cross-device file persistence.</td></tr>
+        <tr><td><strong>Riddhima Singh</strong></td><td>UI/UX &amp; Empathy Lead</td><td>Neo-Brutalist design system, mobile tab bar layout, Empathy Map &amp; SDG mapping.</td></tr>
+        <tr><td><strong>Vipin Kumar</strong></td><td>QA &amp; Data Analyst</td><td>School lab survey (<span class="inline-code">n=45</span>), cross-device QA testing, performance metrics &amp; feedback analysis.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h2>2.2 Project Schedule — 6-Week Gantt Chart</h2>
+      <!-- SVG Gantt Chart -->
+      <svg viewBox="0 0 640 215" width="100%" style="display:block; margin-top:4px;">
+        <rect x="0" y="0" width="640" height="215" fill="#FFF" stroke="#111" stroke-width="2" rx="8"/>
+        <!-- Grid header -->
+        <rect x="0" y="0" width="640" height="28" fill="#FFE600" stroke="#111" stroke-width="2"/>
+        <text x="14" y="18" font-size="11" font-weight="900" fill="#111">PROJECT PHASE</text>
+        <text x="235" y="18" font-size="10" font-weight="800" fill="#111">WK 1</text>
+        <text x="300" y="18" font-size="10" font-weight="800" fill="#111">WK 2</text>
+        <text x="365" y="18" font-size="10" font-weight="800" fill="#111">WK 3</text>
+        <text x="430" y="18" font-size="10" font-weight="800" fill="#111">WK 4</text>
+        <text x="495" y="18" font-size="10" font-weight="800" fill="#111">WK 5</text>
+        <text x="560" y="18" font-size="10" font-weight="800" fill="#111">WK 6</text>
+        <!-- Vertical lines -->
+        <line x1="215" y1="28" x2="215" y2="215" stroke="#111" stroke-width="1.5"/>
+        <line x1="285" y1="28" x2="285" y2="215" stroke="#DDD" stroke-width="1"/>
+        <line x1="350" y1="28" x2="350" y2="215" stroke="#DDD" stroke-width="1"/>
+        <line x1="415" y1="28" x2="415" y2="215" stroke="#DDD" stroke-width="1"/>
+        <line x1="480" y1="28" x2="480" y2="215" stroke="#DDD" stroke-width="1"/>
+        <line x1="545" y1="28" x2="545" y2="215" stroke="#DDD" stroke-width="1"/>
+        <!-- Rows -->
+        <text x="14" y="52" font-size="10.5" font-weight="700" fill="#111">1. Lab Survey &amp; Empathy Map</text>
+        <rect x="222" y="38" width="115" height="18" fill="#A3FF00" stroke="#111" stroke-width="2" rx="4"/>
+
+        <text x="14" y="82" font-size="10.5" font-weight="700" fill="#111">2. SDG &amp; 4W Problem Canvas</text>
+        <rect x="275" y="68" width="95" height="18" fill="#00E5FF" stroke="#111" stroke-width="2" rx="4"/>
+
+        <text x="14" y="112" font-size="10.5" font-weight="700" fill="#111">3. Pyodide Compiler &amp; Auth API</text>
+        <rect x="330" y="98" width="145" height="18" fill="#FFE600" stroke="#111" stroke-width="2" rx="4"/>
+
+        <text x="14" y="142" font-size="10.5" font-weight="700" fill="#111">4. Neo-Brutalist UI &amp; Mobile</text>
+        <rect x="405" y="128" width="125" height="18" fill="#FF4D8D" stroke="#111" stroke-width="2" rx="4"/>
+
+        <text x="14" y="172" font-size="10.5" font-weight="700" fill="#111">5. Cross-Device QA Testing</text>
+        <rect x="475" y="158" width="105" height="18" fill="#C4B5FD" stroke="#111" stroke-width="2" rx="4"/>
+
+        <text x="14" y="202" font-size="10.5" font-weight="700" fill="#111">6. Netlify Deploy &amp; CBSE Report</text>
+        <rect x="520" y="188" width="105" height="18" fill="#A3FF00" stroke="#111" stroke-width="2" rx="4"/>
+      </svg>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 6</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 7: SDG ALIGNMENT ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 3 • SDG ALIGNMENT</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>3. SUSTAINABLE DEVELOPMENT GOALS (SDG)</h1>
+      <span class="tag tag-cyan">COOKBOOK STEP 2</span>
+    </div>
+
+    <div class="card">
+      <p>
+        The <em>CBSE AI Projects Cookbook</em> requires every student project to map its real-world problem to the United Nations
+        <strong>Sustainable Development Goals (SDGs)</strong>. Pyrate directly advances three UN SDGs by removing hardware and
+        file-transfer barriers in school coding education.
+      </p>
+    </div>
+
+    <div class="card card-pink" style="margin-bottom:11px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h2 style="margin:0;">SDG 4: Quality Education (Primary Goal)</h2>
+        <span class="tag" style="background:#C5192D;">UN SDG 4</span>
+      </div>
+      <p>
+        <strong>Target 4.4:</strong> Substantially increase the number of youth and adults who have relevant digital and coding skills.
+        By preserving every school lab Python script in the cloud, students can revise, debug, and practice seamlessly at home—improving
+        practical exam readiness and coding fluency.
+      </p>
+    </div>
+
+    <div class="card card-yellow" style="margin-bottom:11px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h2 style="margin:0;">SDG 9: Industry, Innovation &amp; Infrastructure</h2>
+        <span class="tag" style="background:#FD6925;">UN SDG 9</span>
+      </div>
+      <p>
+        <strong>Target 9.c:</strong> Increase access to modern ICT infrastructure. Pyrate leverages WebAssembly (Pyodide) so even
+        low-spec school lab computers or entry-level smartphones can execute full CPython 3.12 without expensive local hardware upgrades.
+      </p>
+    </div>
+
+    <div class="card card-cyan" style="margin-bottom:11px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h2 style="margin:0;">SDG 10: Reduced Inequalities</h2>
+        <span class="tag" style="background:#DD1367;">UN SDG 10</span>
+      </div>
+      <p>
+        Students who do not own a high-end personal laptop can still open their exact school Python files on a shared family PC or
+        basic Android phone browser—bridging the digital divide between classroom and home.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>3.1 Measurable SDG Impact Targets</h2>
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Before Pyrate</th><th>With Pyrate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lab code accessible at home</td><td>&lt; 15% (re-typed manually)</td><td><strong>100% instant cloud sync</strong></td></tr>
+          <tr><td>Setup time on new/shared PC</td><td>15–25 mins (install Python)</td><td><strong>0 mins (opens in browser)</strong></td></tr>
+          <tr><td>Mobile revision capability</td><td>Not possible with lab IDLE</td><td><strong>Full mobile editor &amp; tab bar</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 7</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 8: USER RESEARCH & GRAPHS ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 4 • USER RESEARCH &amp; GRAPHS</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>4. CLASSROOM SURVEY &amp; DATA GRAPHS</h1>
+      <span class="tag tag-pink">DATA INSIGHTS</span>
+    </div>
+
+    <div class="card">
+      <p>
+        To validate the problem before building Pyrate, a structured survey was conducted among <strong>45 senior secondary students</strong>
+        (Classes XI &amp; XII) studying Python/AI. The charts below summarize the barriers faced in school computer labs and the devices
+        students rely on at home.
+      </p>
+    </div>
+
+    <!-- Graph 1: Bar Chart -->
+    <div class="card">
+      <h2>4.1 Bar Graph: Challenges Faced in School Computer Labs (n = 45)</h2>
+      <svg viewBox="0 0 640 205" width="100%" style="display:block;">
+        <rect x="0" y="0" width="640" height="205" fill="#FFF" stroke="#111" stroke-width="2" rx="8"/>
+        <!-- Axes -->
+        <line x1="210" y1="20" x2="210" y2="175" stroke="#111" stroke-width="2"/>
+        <line x1="210" y1="175" x2="610" y2="175" stroke="#111" stroke-width="2"/>
+        <!-- Grid lines -->
+        <line x1="310" y1="20" x2="310" y2="175" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="410" y1="20" x2="410" y2="175" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="510" y1="20" x2="510" y2="175" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="610" y1="20" x2="610" y2="175" stroke="#E5E7EB" stroke-width="1"/>
+        <text x="206" y="192" font-size="9.5" font-weight="700">0%</text>
+        <text x="302" y="192" font-size="9.5" font-weight="700">25%</text>
+        <text x="402" y="192" font-size="9.5" font-weight="700">50%</text>
+        <text x="502" y="192" font-size="9.5" font-weight="700">75%</text>
+        <text x="595" y="192" font-size="9.5" font-weight="700">100%</text>
+
+        <!-- Bar 1: 91% -->
+        <text x="14" y="42" font-size="10" font-weight="800" fill="#111">USB / File Transfer Blocked</text>
+        <rect x="210" y="28" width="364" height="22" fill="#FF4D8D" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="580" y="43" font-size="10" font-weight="900" fill="#111">91%</text>
+
+        <!-- Bar 2: 84% -->
+        <text x="14" y="78" font-size="10" font-weight="800" fill="#111">Lost Code on Shared PC</text>
+        <rect x="210" y="64" width="336" height="22" fill="#FFE600" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="552" y="79" font-size="10" font-weight="900" fill="#111">84%</text>
+
+        <!-- Bar 3: 73% -->
+        <text x="14" y="114" font-size="10" font-weight="800" fill="#111">Re-typed Code at Home</text>
+        <rect x="210" y="100" width="292" height="22" fill="#00E5FF" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="508" y="115" font-size="10" font-weight="900" fill="#111">73%</text>
+
+        <!-- Bar 4: 62% -->
+        <text x="14" y="150" font-size="10" font-weight="800" fill="#111">Python Setup Issues at Home</text>
+        <rect x="210" y="136" width="248" height="22" fill="#A3FF00" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="464" y="151" font-size="10" font-weight="900" fill="#111">62%</text>
+      </svg>
+    </div>
+
+    <!-- Graph 2: Donut Chart + Summary -->
+    <div class="grid-2">
+      <div class="card">
+        <h2>4.2 Home Practice Devices (%)</h2>
+        <svg viewBox="0 0 260 155" width="100%" style="display:block;">
+          <!-- Donut segments (r=48, circumference=301.6) -->
+          <circle cx="80" cy="78" r="48" fill="none" stroke="#FFE600" stroke-width="26" stroke-dasharray="135.7 301.6" transform="rotate(-90 80 78)"/>
+          <circle cx="80" cy="78" r="48" fill="none" stroke="#00E5FF" stroke-width="26" stroke-dasharray="105.6 301.6" stroke-dashoffset="-135.7" transform="rotate(-90 80 78)"/>
+          <circle cx="80" cy="78" r="48" fill="none" stroke="#A3FF00" stroke-width="26" stroke-dasharray="60.3 301.6" stroke-dashoffset="-241.3" transform="rotate(-90 80 78)"/>
+          <circle cx="80" cy="78" r="48" fill="none" stroke="#111" stroke-width="2"/>
+          <circle cx="80" cy="78" r="35" fill="#FFF" stroke="#111" stroke-width="2"/>
+          <text x="80" y="82" text-anchor="middle" font-size="11" font-weight="900">45</text>
+
+          <!-- Legend -->
+          <rect x="148" y="34" width="12" height="12" fill="#FFE600" stroke="#111" stroke-width="1.5"/>
+          <text x="166" y="44" font-size="9.5" font-weight="800">Home PC / Laptop (45%)</text>
+          <rect x="148" y="68" width="12" height="12" fill="#00E5FF" stroke="#111" stroke-width="1.5"/>
+          <text x="166" y="78" font-size="9.5" font-weight="800">Android Phone (35%)</text>
+          <rect x="148" y="102" width="12" height="12" fill="#A3FF00" stroke="#111" stroke-width="1.5"/>
+          <text x="166" y="112" font-size="9.5" font-weight="800">Shared / Tablet (20%)</text>
+        </svg>
+      </div>
+      <div class="card card-yellow">
+        <h2>4.3 Key Research Takeaways</h2>
+        <ul>
+          <li><strong>91%</strong> of students cannot carry their lab <span class="inline-code">.py</span> files home via USB.</li>
+          <li><strong>84%</strong> experienced deleted or overwritten files on shared lab machines.</li>
+          <li><strong>35%</strong> practice on mobile phones at home—making a <strong>mobile-responsive web IDE</strong> essential, not optional.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 8</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 9: EMPATHY MAP & PERSONAS ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 5 • EMPATHY MAP</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>5. EMPATHY MAP &amp; USER PERSONAS</h1>
+      <span class="tag tag-lime">COOKBOOK STEP 3</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="card card-yellow">
+        <h2>SAYS (Direct Quotes)</h2>
+        <ul>
+          <li>“I wrote 40 lines in the lab, but I can’t take the file home!”</li>
+          <li>“USB ports are disabled on all school computers.”</li>
+          <li>“Someone deleted my folder from the D: drive.”</li>
+          <li>“Can I just open my code on my phone?”</li>
+        </ul>
+      </div>
+      <div class="card card-cyan">
+        <h2>THINKS (Internal Concerns)</h2>
+        <ul>
+          <li>“I will forget the logic before I reach home.”</li>
+          <li>“Re-typing everything wastes my exam prep time.”</li>
+          <li>“I wish my Python editor worked like Google Docs—saved automatically everywhere.”</li>
+        </ul>
+      </div>
+      <div class="card card-lime">
+        <h2>DOES (Observable Actions)</h2>
+        <ul>
+          <li>Clicks photos of monitor screens with a phone camera.</li>
+          <li>Re-types programs from scratch at home, introducing typos.</li>
+          <li>Struggles to install Python packages on shared family PCs.</li>
+        </ul>
+      </div>
+      <div class="card card-pink">
+        <h2>FEELS (Emotional State)</h2>
+        <ul>
+          <li><strong>Frustrated</strong> when half-finished lab work is lost.</li>
+          <li><strong>Anxious</strong> before CBSE practicals &amp; viva submissions.</li>
+          <li><strong>Relieved &amp; Confident</strong> when code syncs instantly across devices.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>5.1 Primary User Personas</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Persona A: Class XII Student (Riya / Aarav)</h3>
+        <p><strong>Goal:</strong> Practice CBSE Python file handling &amp; algorithms at home without losing lab progress.</p>
+        <p><strong>Pain Point:</strong> School PC blocks USBs; home PC is shared with siblings.</p>
+        <p><strong>Pyrate Benefit:</strong> Logs into Pyrate with Google/account and resumes exact <span class="inline-code">.py</span> file in 2 seconds.</p>
+      </div>
+      <div class="card">
+        <h3>Persona B: AI / CS Lab Teacher</h3>
+        <p><strong>Goal:</strong> Assign weekly Python tasks, track submissions, and review student code without pen drives.</p>
+        <p><strong>Pain Point:</strong> Collecting 40+ files manually per period takes half the class.</p>
+        <p><strong>Pyrate Benefit:</strong> Uses <strong>Tasks, Submit &amp; Leaderboard</strong> inside Pyrate.</p>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 9</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 10: BRAINSTORMING & 4W CANVAS ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 6 • BRAINSTORMING &amp; 4W</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>6. BRAINSTORMING &amp; 4W PROBLEM CANVAS</h1>
+      <span class="tag tag-yellow">COOKBOOK STEP 4</span>
+    </div>
+
+    <h2>6.1 The 4W Problem Canvas</h2>
+    <table>
+      <thead>
+        <tr><th style="width:120px;">4W Question</th><th>Detailed Project Definition</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>WHO?</strong></td><td>Class XI &amp; XII CBSE students and AI/CS teachers using shared school computer labs.</td></tr>
+        <tr><td><strong>WHAT?</strong></td><td>Loss of Python code and inability to transfer <span class="inline-code">.py</span> programs from school PCs to home devices.</td></tr>
+        <tr><td><strong>WHERE?</strong></td><td>School computer labs (restricted USB/network) and home study environments (PC, laptop, mobile).</td></tr>
+        <tr><td><strong>WHY?</strong></td><td>To ensure uninterrupted coding practice, zero data loss, and faster practical assignment submission.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h2>6.2 Solution Evaluation Matrix (Score out of 100)</h2>
+      <!-- SVG Bar Comparison -->
+      <svg viewBox="0 0 640 185" width="100%" style="display:block;">
+        <rect x="0" y="0" width="640" height="185" fill="#FFF" stroke="#111" stroke-width="2" rx="8"/>
+        <text x="16" y="34" font-size="10" font-weight="800">1. USB Pen Drives (Blocked)</text>
+        <rect x="230" y="20" width="60" height="20" fill="#E5E7EB" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="298" y="34" font-size="10" font-weight="900">18 / 100</text>
+
+        <text x="16" y="74" font-size="10" font-weight="800">2. GitHub CLI / Git Push</text>
+        <rect x="230" y="60" width="165" height="20" fill="#00E5FF" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="403" y="74" font-size="10" font-weight="900">48 / 100 (Too complex for beginners)</text>
+
+        <text x="16" y="114" font-size="10" font-weight="800">3. Google Colab Notebooks</text>
+        <rect x="230" y="100" width="235" height="20" fill="#FFE600" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="473" y="114" font-size="10" font-weight="900">68 / 100 (Heavy UI, no REPL)</text>
+
+        <text x="16" y="154" font-size="10" font-weight="900">4. PYRATE (Selected)</text>
+        <rect x="230" y="140" width="335" height="22" fill="#A3FF00" stroke="#111" stroke-width="2.5" rx="4"/>
+        <text x="572" y="155" font-size="10.5" font-weight="900">96 / 100</text>
+      </svg>
+    </div>
+
+    <div class="card card-cyan">
+      <h2>6.3 Why Pyrate Won</h2>
+      <p>
+        Unlike GitHub (steep learning curve) or Google Colab (heavy notebook runtime), <strong>Pyrate</strong> boots CPython 3.12 directly
+        in the browser, supports both Script and Interactive REPL modes, works on phones and desktops, and auto-syncs every saved file
+        across devices.
+      </p>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 11: SYSTEM ARCHITECTURE ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 7 • SYSTEM ARCHITECTURE</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>7. SYSTEM ARCHITECTURE &amp; CLOUD SYNC</h1>
+      <span class="tag tag-cyan">COOKBOOK STEP 5</span>
+    </div>
+
+    <div class="card">
+      <h2>7.1 End-to-End Architecture Diagram</h2>
+      <svg viewBox="0 0 640 250" width="100%" style="display:block;">
+        <rect x="0" y="0" width="640" height="250" fill="#FEF9EF" stroke="#111" stroke-width="2" rx="8"/>
+
+        <!-- Box 1: Devices -->
+        <rect x="20" y="25" width="155" height="200" fill="#FFE600" stroke="#111" stroke-width="2.5" rx="8"/>
+        <text x="97" y="48" text-anchor="middle" font-size="11" font-weight="900">STUDENT DEVICES</text>
+        <rect x="34" y="65" width="127" height="40" fill="#FFF" stroke="#111" stroke-width="2" rx="6"/>
+        <text x="97" y="89" text-anchor="middle" font-size="10" font-weight="800">School Lab PC</text>
+        <rect x="34" y="118" width="127" height="40" fill="#FFF" stroke="#111" stroke-width="2" rx="6"/>
+        <text x="97" y="142" text-anchor="middle" font-size="10" font-weight="800">Home PC / Laptop</text>
+        <rect x="34" y="171" width="127" height="40" fill="#FFF" stroke="#111" stroke-width="2" rx="6"/>
+        <text x="97" y="195" text-anchor="middle" font-size="10" font-weight="800">Mobile Browser</text>
+
+        <!-- Arrow 1 -->
+        <line x1="175" y1="125" x2="225" y2="125" stroke="#111" stroke-width="3"/>
+        <polygon points="225,119 237,125 225,131" fill="#111"/>
+
+        <!-- Box 2: Browser Runtime -->
+        <rect x="237" y="35" width="170" height="180" fill="#A3FF00" stroke="#111" stroke-width="2.5" rx="8"/>
+        <text x="322" y="58" text-anchor="middle" font-size="11" font-weight="900">BROWSER ENGINE</text>
+        <rect x="250" y="72" width="144" height="44" fill="#FFF" stroke="#111" stroke-width="2" rx="6"/>
+        <text x="322" y="92" text-anchor="middle" font-size="9.5" font-weight="800">Pyodide WASM</text>
+        <text x="322" y="106" text-anchor="middle" font-size="9" font-weight="700">CPython 3.12 Runtime</text>
+        <rect x="250" y="128" width="144" height="72" fill="#111" stroke="#111" stroke-width="2" rx="6"/>
+        <text x="322" y="150" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFE600">Neo-Brutalist IDE</text>
+        <text x="322" y="168" text-anchor="middle" font-size="8.5" fill="#FFF">• Script Editor</text>
+        <text x="322" y="182" text-anchor="middle" font-size="8.5" fill="#FFF">• Interactive REPL</text>
+
+        <!-- Arrow 2 -->
+        <line x1="407" y1="125" x2="455" y2="125" stroke="#111" stroke-width="3"/>
+        <polygon points="455,119 467,125 455,131" fill="#111"/>
+
+        <!-- Box 3: Cloud Backend -->
+        <rect x="467" y="35" width="153" height="180" fill="#00E5FF" stroke="#111" stroke-width="2.5" rx="8"/>
+        <text x="543" y="58" text-anchor="middle" font-size="11" font-weight="900">CLOUD BACKEND</text>
+        <rect x="480" y="74" width="127" height="38" fill="#FFF" stroke="#111" stroke-width="2" rx="6"/>
+        <text x="543" y="97" text-anchor="middle" font-size="9.5" font-weight="800">Netlify Functions</text>
+        <rect x="480" y="122" width="127" height="38" fill="#FFF" stroke="#111" stroke-width="2" rx="6"/>
+        <text x="543" y="145" text-anchor="middle" font-size="9.5" font-weight="800">Google OAuth / JWT</text>
+        <rect x="480" y="170" width="127" height="32" fill="#FF4D8D" stroke="#111" stroke-width="2" rx="6"/>
+        <text x="543" y="190" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFF">Cloud SQLite/LibSQL</text>
+      </svg>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>7.2 How School-to-Home Sync Works</h2>
+        <ol>
+          <li>Student opens <span class="inline-code">pyrateforyou.netlify.app</span> in the school lab browser.</li>
+          <li>Logs in via <strong>Google Sign-In</strong> or student credentials.</li>
+          <li>Writes &amp; runs Python code locally in browser WebAssembly (fast, zero server lag).</li>
+          <li>Clicks <strong>Save</strong> — code is stored in the cloud database via <span class="inline-code">/api/projects</span>.</li>
+          <li>At home, logs in on any PC or phone and all saved <span class="inline-code">.py</span> files appear immediately.</li>
+        </ol>
+      </div>
+      <div class="card card-yellow">
+        <h2>7.3 Technology Stack</h2>
+        <ul>
+          <li><strong>Frontend:</strong> HTML5, CSS3 (Neo-Brutalism), Vanilla ES Modules</li>
+          <li><strong>Python Engine:</strong> Pyodide (CPython 3.12 WebAssembly)</li>
+          <li><strong>Hosting &amp; API:</strong> Netlify Static + Serverless Functions</li>
+          <li><strong>Auth &amp; Storage:</strong> Google OAuth 2.0 + Cloud Database</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 12: UI/UX EVOLUTION & DESIGN SYSTEM ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 8 • WEB VISUAL SYSTEM</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>8. UI/UX EVOLUTION &amp; NEO-BRUTALIST VISUALS</h1>
+      <span class="tag tag-pink">SAME AS WEB</span>
+    </div>
+
+    <div class="card">
+      <h2>8.1 Neo-Brutalist Design System (Applied Across Web &amp; Report)</h2>
+      <p>
+        Pyrate’s web interface uses a high-contrast <strong>Neo-Brutalist</strong> visual language—thick <span class="inline-code">2.5px–3px</span>
+        black borders, crisp <span class="inline-code">4px</span> offset shadows, a warm cream dot-grid canvas, and high-visibility accent colors
+        that keep buttons and code output unmistakable on both school projectors and mobile screens.
+      </p>
+      <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin-top:6px;">
+        <div style="background:#FEF9EF; border:2px solid #111; padding:6px; border-radius:6px; text-align:center; font-size:8pt; font-weight:800;">Cream<br/>#FEF9EF</div>
+        <div style="background:#FFE600; border:2px solid #111; padding:6px; border-radius:6px; text-align:center; font-size:8pt; font-weight:800;">Yellow<br/>#FFE600</div>
+        <div style="background:#A3FF00; border:2px solid #111; padding:6px; border-radius:6px; text-align:center; font-size:8pt; font-weight:800;">Acid Lime<br/>#A3FF00</div>
+        <div style="background:#00E5FF; border:2px solid #111; padding:6px; border-radius:6px; text-align:center; font-size:8pt; font-weight:800;">Cyan<br/>#00E5FF</div>
+        <div style="background:#FF4D8D; color:#FFF; border:2px solid #111; padding:6px; border-radius:6px; text-align:center; font-size:8pt; font-weight:800;">Hot Pink<br/>#FF4D8D</div>
+      </div>
+    </div>
+
+    <h2>8.2 Interface Evolution: v1 Classic → v2 Glass → v3 Neo-Brutalism</h2>
+    <div class="grid-3">
+      <div class="img-frame">
+        <img src="project_assets/ui-v1.png" alt="Pyrate v1 UI" style="height:108mm; object-fit:cover; object-position:top;" />
+        <div class="img-caption">v1: Initial Minimal UI</div>
+      </div>
+      <div class="img-frame">
+        <img src="project_assets/ui-v2-glass.png" alt="Pyrate v2 Glass UI" style="height:108mm; object-fit:cover; object-position:top;" />
+        <div class="img-caption">v2: Glassmorphism Prototype</div>
+      </div>
+      <div class="img-frame" style="background:var(--yellow);">
+        <img src="project_assets/ui-v3-desktop.png" alt="Pyrate v3 Neo-Brutalist UI" style="height:108mm; object-fit:cover; object-position:top;" />
+        <div class="img-caption">v3: Final Neo-Brutalist Web UI</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 12</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 13: LIVE WEB WALKTHROUGH ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 9 • LIVE APP WALKTHROUGH</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>9. LIVE APPLICATION: DESKTOP &amp; MOBILE</h1>
+      <span class="tag tag-lime">REAL SCREENSHOTS</span>
+    </div>
+
+    <div class="img-frame">
+      <img src="project_assets/ui-v3-desktop.png" alt="Desktop Interactive Console" style="max-height:92mm; object-fit:contain;" />
+      <div class="img-caption">Figure 9.1: Desktop Workspace — Sidebar Navigation, CPython 3.12 Badge, Save/Submit Bar &amp; Interactive Console</div>
+    </div>
+
+    <div class="grid-2" style="align-items:start;">
+      <div class="img-frame">
+        <img src="project_assets/ui-live-phone.jpg" alt="Live Mobile Deployed View" style="max-height:110mm; object-fit:contain;" />
+        <div class="img-caption">Figure 9.2: Live Mobile Site (pyrateforyou.netlify.app)</div>
+      </div>
+      <div>
+        <div class="card card-yellow">
+          <h2>9.1 Desktop &amp; Mobile Parity</h2>
+          <ul>
+            <li><strong>Projects Dashboard:</strong> Search, sort, quick-start templates (<em>Blank, Hello, Loops</em>), and saved cloud files.</li>
+            <li><strong>Dual-Mode Editor:</strong> Switch between multi-line <em>Script</em> mode and instant <em>Interactive</em> Python shell.</li>
+            <li><strong>Mobile Bottom Tab Bar:</strong> Quick access to <em>Projects, Editor, Inbox, Tasks,</em> and <em>More</em> (Add Teacher, Leaderboard, Settings).</li>
+            <li><strong>One-Tap Export:</strong> Download <span class="inline-code">.py</span> files anytime for offline CBSE practical submission.</li>
+          </ul>
+        </div>
+        <div class="img-frame" style="margin-bottom:0;">
+          <img src="project_assets/ui-v3-mobile.png" alt="Mobile Bottom Tab Bar" style="max-height:50mm; object-fit:cover; object-position:bottom;" />
+          <div class="img-caption">Figure 9.3: Mobile Bottom Navigation Bar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 13</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 14: DATA, AI & ETHICS ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 10 • DATA &amp; ETHICS</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>10. DATA SCHEMA, AI FEATURES &amp; ETHICS</h1>
+      <span class="tag tag-cyan">COOKBOOK STEP 7</span>
+    </div>
+
+    <h2>10.1 Cloud Database Schema</h2>
+    <table>
+      <thead>
+        <tr><th>Table / Collection</th><th>Key Fields</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="inline-code">users</span></td><td><span class="inline-code">id, name, email, role, created_at</span></td><td>Stores authenticated student &amp; teacher profiles.</td></tr>
+        <tr><td><span class="inline-code">projects</span></td><td><span class="inline-code">id, user_id, title, code, updated_at</span></td><td>Stores every saved <span class="inline-code">.py</span> script for cross-device sync.</td></tr>
+        <tr><td><span class="inline-code">tasks</span></td><td><span class="inline-code">id, teacher_id, title, starter_code</span></td><td>Lab assignments published by teachers.</td></tr>
+        <tr><td><span class="inline-code">submissions</span></td><td><span class="inline-code">id, task_id, student_id, code, status</span></td><td>Tracks student assignment submissions &amp; scores.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="card card-lime">
+        <h2>10.2 AI &amp; Smart Coding Assistance</h2>
+        <ul>
+          <li>Syntax-aware editor feedback and clear Python 3.12 tracebacks.</li>
+          <li>Interactive REPL variable persistence for step-by-step logic testing.</li>
+          <li>Automated leaderboard &amp; task completion tracking.</li>
+        </ul>
+      </div>
+      <div class="card card-pink">
+        <h2>10.3 Ethical &amp; Security Safeguards</h2>
+        <ul>
+          <li><strong>Sandboxed Execution:</strong> Pyodide runs inside the browser’s WebAssembly sandbox—cannot harm school PCs.</li>
+          <li><strong>Data Privacy:</strong> Only student name, email, and saved code are stored; no tracking ads.</li>
+          <li><strong>Auth Security:</strong> Google OAuth 2.0 + signed tokens prevent unauthorized access to another student’s files.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>10.4 Ethical Alignment with CBSE AI Principles</h2>
+      <p>
+        In accordance with the <em>CBSE AI Projects Cookbook</em> ethics checklist, Pyrate ensures <strong>Transparency</strong> (students see
+        exact save status), <strong>Inclusivity</strong> (free browser access on low-end devices), and <strong>Accountability</strong>
+        (each saved file is tied to an authenticated owner).
+      </p>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 14</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 15: IMPLEMENTATION & PYTHON CODE ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 11 • TECHNICAL IMPLEMENTATION</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>11. CORE IMPLEMENTATION &amp; PYTHON SAMPLES</h1>
+      <span class="tag tag-yellow">CODE &amp; RUNTIME</span>
+    </div>
+
+    <div class="card">
+      <h2>11.1 Browser Python Execution &amp; Cloud Save Logic (JavaScript)</h2>
+      <pre>// Execute Python 3.12 code in browser using Pyodide WebAssembly
+async function runScript(pyodide, sourceCode) {
+  await pyodide.runPythonAsync(sourceCode);
+}
+
+// Sync saved .py project to Cloud API for school-to-home access
+async function saveProjectToCloud(title, code, token) {
+  const res = await fetch("/api/projects", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+    body: JSON.stringify({ title, code })
+  });
+  return await res.json();
+}</pre>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>11.2 Sample Program 1: Student Marks Analyzer</h2>
+        <pre># Tested in Pyrate (School Lab -> Synced to Home PC)
+marks = [88, 92, 79, 95, 84]
+avg = sum(marks) / len(marks)
+highest = max(marks)
+
+print(f"Total Subjects: {len(marks)}")
+print(f"Average Score : {avg:.2f}%")
+print(f"Highest Score : {highest}")</pre>
+      </div>
+      <div class="card">
+        <h2>11.3 Sample Program 2: Fibonacci Generator</h2>
+        <pre># CBSE Class XI/XII Practical Program
+def fibonacci(n):
+    a, b = 0, 1
+    seq = []
+    for _ in range(n):
+        seq.append(a)
+        a, b = b, a + b
+    return seq
+
+print("First 8 terms:", fibonacci(8))</pre>
+      </div>
+    </div>
+
+    <div class="card card-cyan">
+      <h3>Verified Output in Pyrate Console:</h3>
+      <p style="font-family:Consolas, monospace; font-size:9pt; margin:0;">
+        Total Subjects: 5 | Average Score: 87.60% | Highest Score: 95<br/>
+        First 8 terms: [0, 1, 1, 2, 3, 5, 8, 13]
+      </p>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 15</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 16: CBSE 9-ROW SUMMARY TABLE ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 12 • COOKBOOK SUMMARY TABLE</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>12. CBSE AI COOKBOOK — 9-ROW PROJECT SUMMARY</h1>
+      <span class="tag tag-pink">OFFICIAL FORMAT</span>
+    </div>
+
+    <table style="font-size:8.6pt;">
+      <thead>
+        <tr>
+          <th style="width:155px;">Cookbook Field</th>
+          <th>Project Details — Pyrate (Online Python 3.12 Compiler)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Problem Statement</strong></td>
+          <td>Class XI &amp; XII students cannot transfer Python programs created in school computer labs to their home PCs because USB drives are blocked and shared lab PCs wipe or overwrite local files.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Users/Stakeholders</strong></td>
+          <td>CBSE Class XI &amp; XII AI/CS students (Jaskirat, Sunfreet, Riddhima, Vipin &amp; peers) and Computer Science / AI faculty (Ms. Manju).</td>
+        </tr>
+        <tr>
+          <td><strong>3. Objectives</strong></td>
+          <td>Provide a zero-install browser Python 3.12 compiler with automatic cloud sync so students can continue coding seamlessly from school lab to home PC or phone.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Features</strong></td>
+          <td>Dual-mode editor (Script + Interactive REPL), cloud project save/search, quick-start templates, teacher task submission, leaderboard, and mobile bottom tab bar.</td>
+        </tr>
+        <tr>
+          <td><strong>5. AI Used</strong></td>
+          <td>Automated syntax/traceback diagnostics, interactive REPL state tracking, smart task-completion analytics, and future-ready AI debugging tutor architecture.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Data Used</strong></td>
+          <td>Student lab survey dataset (<span class="inline-code">n = 45</span>), user profiles, cloud-synced <span class="inline-code">.py</span> source files, and teacher task submissions stored in Cloud SQLite/LibSQL.</td>
+        </tr>
+        <tr>
+          <td><strong>7. Solution</strong></td>
+          <td>Built <strong>Pyrate</strong> using Pyodide (CPython 3.12 WebAssembly), Neo-Brutalist responsive UI, Netlify Serverless Functions, and Google OAuth 2.0 cloud sync.</td>
+        </tr>
+        <tr>
+          <td><strong>8. SDG Involved</strong></td>
+          <td><strong>SDG 4</strong> (Quality Education), <strong>SDG 9</strong> (Industry, Innovation &amp; Infrastructure), and <strong>SDG 10</strong> (Reduced Inequalities).</td>
+        </tr>
+        <tr>
+          <td><strong>9. Future Scope</strong></td>
+          <td>Offline PWA caching for low-connectivity homes, AI-powered line-by-line Python error tutor, and multi-file <span class="inline-code">pandas</span> / <span class="inline-code">matplotlib</span> data-science labs.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card card-cyan" style="padding:7px 12px; font-size:8.8pt; line-height:1.5;">
+      <strong>Link of Project on Github:</strong> <span class="inline-code">https://github.com/jassi89973454-ui/pyrate-cbse-ai-project</span><br/>
+      <strong>Live Web App:</strong> <span class="inline-code">https://pyrateforyou.netlify.app</span> • <strong>Team:</strong> Jaskirat Singh, Sunfreet Singh, Riddhima Singh, Vipin Kumar
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 16</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 17: TESTING & PERFORMANCE GRAPHS ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 13 • TESTING &amp; PERFORMANCE</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>13. TESTING, QA MATRIX &amp; PERFORMANCE</h1>
+      <span class="tag tag-lime">COOKBOOK STEP 8</span>
+    </div>
+
+    <h2>13.1 Cross-Device Functional Test Matrix</h2>
+    <table>
+      <thead>
+        <tr><th>Test ID</th><th>Scenario Tested</th><th>Device / Browser</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>TC-01</td><td>Write &amp; run <span class="inline-code">hello.py</span> in Script mode</td><td>School Lab PC (Chrome)</td><td><strong>PASS</strong></td></tr>
+        <tr><td>TC-02</td><td>Interactive REPL (<span class="inline-code">2 + 2</span>, variable persistence)</td><td>Desktop Edge / Chrome</td><td><strong>PASS</strong></td></tr>
+        <tr><td>TC-03</td><td>Save in lab → Re-open at home via cloud login</td><td>Lab PC → Home Laptop</td><td><strong>PASS (100% Sync)</strong></td></tr>
+        <tr><td>TC-04</td><td>Mobile bottom tab bar navigation &amp; editor</td><td>Android Chrome (390px)</td><td><strong>PASS</strong></td></tr>
+        <tr><td>TC-05</td><td>Export <span class="inline-code">.py</span> file download for practical record</td><td>Windows 11 Chrome</td><td><strong>PASS</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h2>13.2 Performance Benchmark Graph (Milliseconds)</h2>
+      <svg viewBox="0 0 640 185" width="100%" style="display:block;">
+        <rect x="0" y="0" width="640" height="185" fill="#FFF" stroke="#111" stroke-width="2" rx="8"/>
+        <line x1="60" y1="150" x2="610" y2="150" stroke="#111" stroke-width="2"/>
+        <line x1="60" y1="20" x2="60" y2="150" stroke="#111" stroke-width="2"/>
+
+        <!-- Bars -->
+        <rect x="95" y="112" width="75" height="38" fill="#00E5FF" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="132" y="105" text-anchor="middle" font-size="10" font-weight="900">420 ms</text>
+        <text x="132" y="168" text-anchor="middle" font-size="9.5" font-weight="800">Page Load</text>
+
+        <rect x="225" y="42" width="75" height="108" fill="#FFE600" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="262" y="35" text-anchor="middle" font-size="10" font-weight="900">1,850 ms</text>
+        <text x="262" y="168" text-anchor="middle" font-size="9.5" font-weight="800">Pyodide Boot</text>
+
+        <rect x="355" y="128" width="75" height="22" fill="#A3FF00" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="392" y="121" text-anchor="middle" font-size="10" font-weight="900">210 ms</text>
+        <text x="392" y="168" text-anchor="middle" font-size="9.5" font-weight="800">Cloud Save</text>
+
+        <rect x="485" y="136" width="75" height="14" fill="#FF4D8D" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="522" y="129" text-anchor="middle" font-size="10" font-weight="900">45 ms</text>
+        <text x="522" y="168" text-anchor="middle" font-size="9.5" font-weight="800">Script Run</text>
+      </svg>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 17</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 18: FEEDBACK & IMPACT ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 14 • FEEDBACK &amp; IMPACT</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>14. USER FEEDBACK &amp; IMPACT ASSESSMENT</h1>
+      <span class="tag tag-cyan">EVALUATION</span>
+    </div>
+
+    <div class="card">
+      <h2>14.1 Pilot Feedback Graph (Post-Deployment Survey, n = 30)</h2>
+      <svg viewBox="0 0 640 190" width="100%" style="display:block;">
+        <rect x="0" y="0" width="640" height="190" fill="#FFF" stroke="#111" stroke-width="2" rx="8"/>
+        <text x="16" y="40" font-size="10" font-weight="800">School-to-Home Continuity</text>
+        <rect x="235" y="25" width="340" height="22" fill="#A3FF00" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="582" y="41" font-size="10" font-weight="900">97%</text>
+
+        <text x="16" y="80" font-size="10" font-weight="800">UI Clarity (Neo-Brutalism)</text>
+        <rect x="235" y="65" width="325" height="22" fill="#FFE600" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="567" y="81" font-size="10" font-weight="900">93%</text>
+
+        <text x="16" y="120" font-size="10" font-weight="800">Mobile Usability</text>
+        <rect x="235" y="105" width="310" height="22" fill="#00E5FF" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="552" y="121" font-size="10" font-weight="900">89%</text>
+
+        <text x="16" y="160" font-size="10" font-weight="800">Time Saved per Week</text>
+        <rect x="235" y="145" width="332" height="22" fill="#FF4D8D" stroke="#111" stroke-width="2" rx="4"/>
+        <text x="574" y="161" font-size="10" font-weight="900">~3.5 hrs</text>
+      </svg>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-yellow">
+        <h3>Student Testimonial</h3>
+        <p>
+          “Earlier I had to click photos of my Python code on the lab monitor and type it again at home. With Pyrate, I just log in on
+          my home PC and my exact file is already there!”
+        </p>
+      </div>
+      <div class="card card-lime">
+        <h3>Teacher Observation</h3>
+        <p>
+          “Having CPython 3.12 run inside the browser without IT setup saved 15 minutes of lab troubleshooting, and students stopped
+          losing their practical files between periods.”
+        </p>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 18</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 19: CHALLENGES, LEARNINGS & FUTURE SCOPE ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 15 • REFLECTIONS &amp; FUTURE</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>15. CHALLENGES, LEARNINGS &amp; FUTURE SCOPE</h1>
+      <span class="tag tag-yellow">COOKBOOK STEP 9</span>
+    </div>
+
+    <div class="card">
+      <h2>15.1 Technical Challenges Faced &amp; Solutions</h2>
+      <table>
+        <thead>
+          <tr><th>Challenge</th><th>Root Cause</th><th>Implemented Solution</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mobile nav overlap</td><td>Fixed bottom bar collided with action buttons on 390px screens.</td><td>Built dedicated responsive bottom tab bar with safe padding.</td></tr>
+          <tr><td>Cloud OAuth config</td><td>Environment variables needed uniform production scopes on Netlify.</td><td>Configured <span class="inline-code">GOOGLE_CLIENT_ID</span> across deploy contexts.</td></tr>
+          <tr><td>Initial WASM wait</td><td>CPython 3.12 runtime takes ~1.8s on first cold boot.</td><td>Added clear status badge &amp; cached browser assets.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-cyan">
+        <h2>15.2 Key Learnings</h2>
+        <ul>
+          <li>How to apply CBSE Design Thinking (Empathize → Define → Ideate → Prototype → Test).</li>
+          <li>How WebAssembly enables full Python execution inside a sandboxed browser.</li>
+          <li>Importance of mobile-first design for students without personal laptops.</li>
+        </ul>
+      </div>
+      <div class="card card-pink">
+        <h2>15.3 Future Scope</h2>
+        <ul>
+          <li><strong>AI Code Tutor:</strong> Built-in hint system explaining Python tracebacks for beginners.</li>
+          <li><strong>Offline PWA Mode:</strong> Cache projects locally when home Wi-Fi drops, then auto-sync.</li>
+          <li><strong>Multi-File &amp; CSV Labs:</strong> Support <span class="inline-code">pandas</span> / <span class="inline-code">matplotlib</span> practicals.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 19</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 20: INDIVIDUAL REFLECTIONS & VIDEO PITCH ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 16 • INDIVIDUAL REFLECTIONS &amp; PITCH</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>16. INDIVIDUAL REFLECTIONS &amp; VIDEO PITCH</h1>
+      <span class="tag tag-pink">COOKBOOK STEPS 11 &amp; 12</span>
+    </div>
+
+    <h2>16.1 Individual Team Reflections (Cookbook Step 11)</h2>
+    <div class="grid-2" style="margin-bottom:8px;">
+      <div class="card card-yellow">
+        <h3>Jaskirat Singh (Project Lead &amp; Architect)</h3>
+        <p>
+          “I was surprised how smoothly full CPython 3.12 runs inside a browser via WebAssembly without any local install.
+          Leading Pyrate taught me how to turn a daily school lab frustration into a reliable cloud-synced platform.”
+        </p>
+      </div>
+      <div class="card card-lime">
+        <h3>Sunfreet Singh (Backend &amp; Cloud Sync)</h3>
+        <p>
+          “Designing the cloud database and API endpoints showed me how important secure authentication is so every student’s
+          <span class="inline-code">.py</span> programs stay private yet instantly accessible on any home PC.”
+        </p>
+      </div>
+      <div class="card card-cyan">
+        <h3>Riddhima Singh (UI/UX &amp; Empathy Lead)</h3>
+        <p>
+          “Interviewing classmates for the Empathy Map revealed that 35% practice on phones at home. That insight drove our
+          high-contrast Neo-Brutalist UI and responsive mobile bottom tab bar.”
+        </p>
+      </div>
+      <div class="card card-pink">
+        <h3>Vipin Kumar (QA &amp; Data Analyst)</h3>
+        <p>
+          “Running cross-device tests in the school lab and on home laptops proved that real user testing catches layout bugs
+          early and cuts weekly code re-typing time down to zero.”
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>16.2 3-Minute Video Pitch Script Outline (Cookbook Step 12)</h2>
+      <table>
+        <thead>
+          <tr><th style="width:115px;">Time</th><th style="width:155px;">Pitch Segment</th><th>Key Talking Points &amp; Visuals</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>0:00 – 0:35</strong></td><td><strong>1. Team &amp; Hook</strong></td><td>Introduce Jaskirat, Sunfreet, Riddhima &amp; Vipin (PM SHRI KV Zirakpur) and the blocked-USB school lab problem.</td></tr>
+          <tr><td><strong>0:35 – 1:15</strong></td><td><strong>2. Empathy &amp; SDG</strong></td><td>Show survey chart (91% blocked transfer) and alignment with SDG 4, SDG 9 &amp; SDG 10.</td></tr>
+          <tr><td><strong>1:15 – 2:25</strong></td><td><strong>3. Live Pyrate Demo</strong></td><td>Screen-record writing Python in lab browser, clicking Save, and opening the exact file on home PC &amp; phone.</td></tr>
+          <tr><td><strong>2:25 – 3:00</strong></td><td><strong>4. Impact &amp; Future</strong></td><td>Highlight 97% continuity score, teamwork learnings, and upcoming AI error-tutor &amp; offline PWA mode.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 20</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 21: CONCLUSION & BIBLIOGRAPHY ==================== -->
+  <section class="page">
+    <div class="page-header">
+      <div class="logo-mini"><span class="logo-icon">&gt;_</span> PYRATE • CBSE AI (843)</div>
+      <span>SECTION 17 • CONCLUSION &amp; BIBLIOGRAPHY</span>
+    </div>
+
+    <div class="section-banner">
+      <h1>17. CONCLUSION &amp; BIBLIOGRAPHY</h1>
+      <span class="tag tag-lime">FINAL PAGE</span>
+    </div>
+
+    <div class="card card-yellow" style="padding:16px 18px;">
+      <h2>17.1 Conclusion</h2>
+      <p>
+        <strong>Pyrate</strong> successfully solves a daily, practical obstacle faced by CBSE Artificial Intelligence and Computer Science
+        students: losing Python lab work or being unable to transfer <span class="inline-code">.py</span> programs from restricted school PCs
+        to home computers. By combining <strong>CPython 3.12 in WebAssembly</strong> with <strong>cloud synchronization</strong> and a
+        high-contrast <strong>Neo-Brutalist interface</strong>, Pyrate guarantees that every student’s code stays accessible anytime,
+        anywhere, on any device—fulfilling both the technical and social goals of the <em>CBSE AI Projects Cookbook</em>.
+      </p>
+    </div>
+
+    <div class="card" style="flex:1;">
+      <h2>17.2 Bibliography &amp; References</h2>
+      <ol style="line-height:1.75; font-size:10pt;">
+        <li><strong>CBSE Artificial Intelligence Projects Cookbook</strong> (Subject Code: 843, Classes XI &amp; XII), Central Board of Secondary Education, New Delhi.</li>
+        <li><strong>Link of Project on Github:</strong> <span class="inline-code">https://github.com/jassi89973454-ui/pyrate-cbse-ai-project</span></li>
+        <li><strong>Pyrate Live Web Application:</strong> <span class="inline-code">https://pyrateforyou.netlify.app</span></li>
+        <li><strong>Python 3.12 Official Documentation:</strong> <span class="inline-code">https://docs.python.org/3.12/</span></li>
+        <li><strong>Pyodide (CPython in WebAssembly):</strong> <span class="inline-code">https://pyodide.org/</span></li>
+        <li><strong>United Nations Sustainable Development Goals (SDG 4, 9 &amp; 10):</strong> <span class="inline-code">https://sdgs.un.org/goals</span></li>
+        <li><strong>Netlify Serverless Functions &amp; Hosting Docs:</strong> <span class="inline-code">https://docs.netlify.com/</span></li>
+      </ol>
+    </div>
+
+    <div class="card card-cyan" style="text-align:center; padding:10px;">
+      <strong>END OF PROJECT FILE • CBSE ARTIFICIAL INTELLIGENCE (843) • PYRATE</strong>
+    </div>
+
+    <div class="page-footer">
+      <span>Pyrate Online Python Compiler • https://pyrateforyou.netlify.app</span>
+      <span class="page-num">Page 21</span>
+    </div>
+  </section>
+
+</body>
+</html>
